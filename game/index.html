@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Lights FC vs Seagull Rovers — Make the best soccer game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <p class="eyebrow">Make the best soccer game &middot; 5-a-side &middot; 2:00</p>
+    <h1>Harbour Lights FC <span class="versus">vs</span> Seagull Rovers</h1>
+    <p class="tagline">A fast arcade match under the harbour lights. You run the blues — win the ball, work the angles, beat the keeper.</p>
+  </header>
+
+  <section class="board" id="scoreboard" aria-label="Scoreboard">
+    <div class="club club-home">
+      <span class="crest crest-home" aria-hidden="true">HL</span>
+      <span class="club-name">Harbour Lights FC</span>
+      <span class="goals" id="score-home">0</span>
+    </div>
+    <div class="clockbox">
+      <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+      <span class="clock" id="clock">2:00</span>
+      <span class="status" id="status">Ready — press Kick Off</span>
+    </div>
+    <div class="club club-away">
+      <span class="goals" id="score-away">0</span>
+      <span class="club-name">Seagull Rovers</span>
+      <span class="crest crest-away" aria-hidden="true">SR</span>
+    </div>
+  </section>
+
+  <section class="numbers" id="stats" aria-label="Match statistics">
+    <div class="stat">
+      <span class="stat-label">Shots</span>
+      <span class="stat-values"><b id="shots-home">0</b><i>&ndash;</i><b id="shots-away">0</b></span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Saves</span>
+      <span class="stat-values"><b id="saves-home">0</b><i>&ndash;</i><b id="saves-away">0</b></span>
+    </div>
+    <div class="stat stat-poss">
+      <span class="stat-label">Possession</span>
+      <span class="stat-values"><b id="poss-home">50%</b><i>&ndash;</i><b id="poss-away">50%</b></span>
+      <span class="possbar"><span class="possfill" id="poss-fill"></span></span>
+    </div>
+    <button class="sound" id="mute-btn" type="button">SFX: ON</button>
+  </section>
+
+  <section class="pitch-wrap" id="pitch-wrap">
+    <canvas id="game" width="960" height="600"></canvas>
+    <div class="goal-callout" id="banner" hidden>
+      <strong id="banner-main">GOAL!</strong>
+      <span id="banner-sub"></span>
+    </div>
+    <div class="kickoff-card" id="overlay">
+      <p class="kickoff-kicker">Harbour Lights FC vs Seagull Rovers</p>
+      <h2>Ready for kick-off?</h2>
+      <p>Two minutes, five a side, one goal each end. First to the final whistle wins.</p>
+      <button class="primary" id="start-btn" type="button">Kick Off</button>
+      <p class="hint">Click a blue player, or press Q, to pick who you control.</p>
+    </div>
+    <div class="fulltime-card" id="fulltime" hidden>
+      <p class="kickoff-kicker" id="ft-title">Full Time</p>
+      <h2 id="ft-score">0 &ndash; 0</h2>
+      <p class="verdict" id="ft-result"></p>
+      <ul class="ft-list">
+        <li>Shots <b id="ft-shots"></b></li>
+        <li>Saves <b id="ft-saves"></b></li>
+        <li>Possession <b id="ft-poss"></b></li>
+      </ul>
+      <button class="primary" id="again-btn" type="button">Play Again</button>
+    </div>
+  </section>
+
+  <section class="guide" aria-label="How to play">
+    <h2>How to play</h2>
+    <div class="keys">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>&uarr;</kbd><kbd>&larr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Move</div>
+      <div><kbd>Space</kbd> Shoot — hold <kbd>&uarr;</kbd> or <kbd>&darr;</kbd> to pick a corner</div>
+      <div><kbd>X</kbd> / <kbd>K</kbd> Pass</div>
+      <div><kbd>Shift</kbd> Sprint (drains stamina)</div>
+      <div><kbd>Q</kbd> / <kbd>Tab</kbd> / click Switch player</div>
+      <div><kbd>P</kbd> Pause &middot; <kbd>R</kbd> Restart &middot; <kbd>M</kbd> Mute</div>
+    </div>
+    <p>Keep the ball moving. Your <strong>dribble meter</strong> (the cyan arc around the player you control) fills while you hold the ball — hold it too long and you take a heavy touch, knocking it loose for the other side to steal. Pass early, sprint into space, and aim your shots at the far corner to beat the diving goalkeeper. A goal only counts when the ball crosses the line between the posts.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Harbour Lights FC vs Seagull Rovers &middot; a single-file canvas game &middot; no downloads, no network, just football.</p>
+  </footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
